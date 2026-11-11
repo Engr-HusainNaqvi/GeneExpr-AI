@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you refer to this work, please cite it as below."
+title: "GeneExpr-AI: Sequence-based Deep Learning for Gene-Expression Prediction and Regulatory Grammar from lentiMPRA"
+authors:
+  - family-names: Naqvi
+    given-names: Husain
+version: 1.0.0
+date-released: 2026-11-11
+license: LicenseRef-All-Rights-Reserved
+repository-code: "https://github.com/Engr-HusainNaqvi/GeneExpr-AI"
+url: "https://engr-husainnaqvi.github.io/GeneExpr-AI/"
+keywords: [gene expression, cis-regulatory elements, MPRA, lentiMPRA, deep learning, CNN, sequence-to-function, regulatory genomics, motif grammar, in-silico mutagenesis]
+references:
+  - type: article
+    authors:
+      - family-names: Agarwal
+        given-names: Vikram
+    title: "Massively parallel characterization of transcriptional regulatory elements"
+    journal: "Nature"
+    volume: 639
+    year: 2025
+    doi: 10.1038/s41586-024-08430-9

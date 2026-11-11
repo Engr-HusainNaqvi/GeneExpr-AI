@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GeneExpr-AI Regulation</title>
+<meta name="description" content="Deep learning that predicts the activity of human regulatory DNA in three cell types from sequence alone, benchmarked on the lentiMPRA atlas, with the regulatory grammar it learned. Husain Naqvi, 2026.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fbfbfd;--fg:#14161a;--muted:#5b6170;--card:#ffffff;--line:#e6e8ee;--accent:#2563eb;--accent-soft:#e8efff;--warn:#b45309}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1116;--fg:#e8eaf0;--muted:#9aa1b2;--card:#161a22;--line:#262c38;--accent:#6ea0ff;--accent-soft:#1b2640;--warn:#f59e0b}}
+:root[data-theme="dark"]{--bg:#0e1116;--fg:#e8eaf0;--muted:#9aa1b2;--card:#161a22;--line:#262c38;--accent:#6ea0ff;--accent-soft:#1b2640;--warn:#f59e0b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 Inter,system-ui,sans-serif}
+.wrap{max-width:1040px;margin:0 auto;padding:0 16px}
+header{padding:56px 0 28px;border-bottom:1px solid var(--line)}
+.kicker{color:var(--accent);font-weight:600;letter-spacing:.04em;text-transform:uppercase;font-size:13px}
+h1{font-size:clamp(28px,5vw,44px);line-height:1.15;margin:.3em 0;font-weight:800}
+.lead{font-size:clamp(17px,2.4vw,20px);color:var(--muted);max-width:800px}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.btn{display:inline-block;padding:9px 16px;border-radius:8px;border:1px solid var(--line);color:var(--fg);text-decoration:none;font-weight:600;font-size:14px;background:var(--card)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+section{padding:36px 0;border-bottom:1px solid var(--line)}
+h2{font-size:24px;margin:0 0 12px}
+h3{font-size:18px;margin:22px 0 8px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:18px 0}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}
+.stat b{display:block;font-size:26px;color:var(--accent)}
+.stat span{color:var(--muted);font-size:13px}
+figure{margin:18px 0;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px}
+figure img{width:100%;height:auto;display:block}
+figcaption{color:#555;font-size:13px;padding:6px 4px 0}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px;min-width:560px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:right}
+th:first-child,td:first-child{text-align:left}
+tr.best td{font-weight:700;color:var(--accent)}
+.note{background:var(--accent-soft);border-radius:10px;padding:14px 16px;margin:16px 0}
+.chain{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0}
+.chain span{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:14px}
+.chain span.on{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
+.chain i{color:var(--muted);font-style:normal}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+footer{padding:28px 0 48px;color:var(--muted);font-size:14px}
+a{color:var(--accent)}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div class="kicker">Project 12 · Husain Naqvi · 2026</div>
+<h1>GeneExpr-AI: predicting gene regulation from DNA sequence</h1>
+<p class="lead">Which deep-learning architecture best predicts how strongly a 200-nt regulatory element drives expression in liver, blood and stem cells, and what grammar does it learn? Five candidates and five hybrids, benchmarked on the lentiMPRA atlas (Agarwal et al., Nature 2025) under the paper's own 10-fold protocol.</p>
+<div class="btns"><a class="btn primary" href="https://geneexpr-studio.streamlit.app/">Try the live app</a><a class="btn" href="https://github.com/Engr-HusainNaqvi/GeneExpr-AI">GitHub repository</a><a class="btn" href="https://github.com/Engr-HusainNaqvi/GeneExpr-AI/blob/main/docs/FINDINGS.md">Findings write-up</a></div>
+</div></header>
+<main class="wrap">
+<section>
+<h2>Headline</h2>
+<div class="stats">
+<div class="stat"><b>r = 0.823</b><span>held-out Pearson r in K562 (0.788 HepG2, 0.757 WTC11), 10 folds</span></div>
+<div class="stat"><b>10 / 10</b><span>folds better than the published MPRAnn CNN in HepG2 and K562 (Wilcoxon p = 0.002)</span></div>
+<div class="stat"><b>+0.14–0.31</b><span>Pearson r over k-mer and language-model baselines</span></div>
+<div class="stat"><b>183k</b><span>element–cell measurements in three human cell types</span></div>
+<div class="stat"><b>p53, HNF1A, OCT4-SOX2</b><span>cell-type-specific grammar recovered from sequence alone</span></div>
+</div>
+<div class="chain"><span>200-nt element</span><i>→</i><span>tested 230-nt construct + shift / reverse-orientation augmentation</span><i>→</i><span class="on">EfficientNet-style residual CNN</span><i>→</i><span class="on">stack with k-mer XGBoost + NT-v2</span><i>→</i><span>activity in HepG2 / K562 / WTC11</span></div>
+<div class="note">The proposed model significantly beats the paper's own CNN baseline (MPRAnn) in two of three cell types but stays 0.03–0.08 r below MPRALegNet and Enformer. MPRALegNet averages nine models per fold; every number here comes from a single model per fold. Two multi-task hybrids were designed but not completed within the compute budget.</div>
+</section>
+<section>
+<h2>Benchmark (mean ± SD Pearson r, 10 held-out folds)</h2>
+<div class="tbl"><table><thead><tr><th>Method</th><th>HepG2</th><th>K562</th><th>WTC11</th><th>Mean</th></tr></thead><tbody><tr><td>C1 k-mer ridge</td><td>0.612 ± 0.005</td><td>0.649 ± 0.007</td><td>0.614 ± 0.011</td><td>0.625</td></tr><tr><td>C2 k-mer XGBoost</td><td>0.568 ± 0.007</td><td>0.638 ± 0.006</td><td>0.597 ± 0.013</td><td>0.601</td></tr><tr><td>C5 NT-v2 (frozen) + ridge</td><td>0.480 ± 0.008</td><td>0.526 ± 0.010</td><td>0.506 ± 0.013</td><td>0.504</td></tr><tr><td>C3 CNN (MPRAnn-style)</td><td>0.718 ± 0.009</td><td>0.792 ± 0.003</td><td>0.711 ± 0.014</td><td>0.740</td></tr><tr><td>C4 CNN-BiLSTM (DanQ-style)</td><td>0.610 ± 0.016</td><td>0.720 ± 0.005</td><td>0.616 ± 0.018</td><td>0.649</td></tr><tr><td>A ResCNN + RC constructs (LegNet-like)</td><td>0.787 ± 0.009</td><td>0.822 ± 0.004</td><td>0.755 ± 0.008</td><td>0.788</td></tr><tr><td>B CNN + Transformer attention</td><td>0.779 ± 0.007</td><td>0.812 ± 0.006</td><td>0.750 ± 0.007</td><td>0.780</td></tr><tr class="best"><td>Proposed: D stacked ensemble (A + C2 + C5)</td><td>0.788 ± 0.009</td><td>0.823 ± 0.004</td><td>0.757 ± 0.007</td><td>0.790</td></tr><tr><td><i>Published</i> MPRAnn</td><td>0.766</td><td>0.808</td><td>0.757</td><td>0.777</td></tr><tr><td><i>Published</i> Sei</td><td>0.791</td><td>0.815</td><td>0.821</td><td>0.809</td></tr><tr><td><i>Published</i> Enformer</td><td>0.831</td><td>0.850</td><td>0.833</td><td>0.838</td></tr><tr><td><i>Published</i> MPRALegNet</td><td>0.833</td><td>0.866</td><td>0.795</td><td>0.831</td></tr></tbody></table></div>
+<p style="color:var(--muted);font-size:14px">Published scores are the per-fold values in Table S6 of Agarwal et al. (2025), averaged over the same folds. Deep models were trained on one A100 GPU.</p>
+</section>
+<section>
+<h2>Figures</h2>
+<figure><img loading="lazy" src="figures/fig1_benchmark.png" alt="Held-out Pearson r (mean ± SD over the 10 folds) for every method, beside the published models evaluated on the same folds."><figcaption>Held-out Pearson r (mean ± SD over the 10 folds) for every method, beside the published models evaluated on the same folds.</figcaption></figure><figure><img loading="lazy" src="figures/fig2_per_fold_vs_published.png" alt="Per-fold comparison of the proposed model with MPRALegNet and Enformer; points below the diagonal are folds where the published model is better."><figcaption>Per-fold comparison of the proposed model with MPRALegNet and Enformer; points below the diagonal are folds where the published model is better.</figcaption></figure><figure><img loading="lazy" src="figures/fig3_pred_vs_measured.png" alt="Predicted vs. measured activity for every held-out element, pooled over the 10 test folds."><figcaption>Predicted vs. measured activity for every held-out element, pooled over the 10 test folds.</figcaption></figure><figure><img loading="lazy" src="figures/fig5_motif_importance.png" alt="Global importance analysis: predicted change in activity when a transcription-factor motif is inserted in the centre of 1,000 held-out elements, with a shuffled-motif control."><figcaption>Global importance analysis: predicted change in activity when a transcription-factor motif is inserted in the centre of 1,000 held-out elements, with a shuffled-motif control.</figcaption></figure><figure><img loading="lazy" src="figures/fig6_positional.png" alt="Positional dependence: the same motif slid along the 200-nt element."><figcaption>Positional dependence: the same motif slid along the 200-nt element.</figcaption></figure><figure><img loading="lazy" src="figures/fig7_cooperativity.png" alt="Motif-pair interactions: the effect of two motifs together minus the sum of their single effects."><figcaption>Motif-pair interactions: the effect of two motifs together minus the sum of their single effects.</figcaption></figure><figure><img loading="lazy" src="figures/fig8_ism.png" alt="In-silico saturation mutagenesis of the most cell-type-specific held-out element of each line, scored by all three cell-type models."><figcaption>In-silico saturation mutagenesis of the most cell-type-specific held-out element of each line, scored by all three cell-type models.</figcaption></figure>
+</section>
+<section><p style="color:var(--muted);font-size:14px">This is a research prototype; predictions are model estimates, not experimental measurements. Data: Agarwal et al., Nature 639:411–420 (2025), doi:10.1038/s41586-024-08430-9. © 2026 Husain Naqvi. All Rights Reserved.</p></section>
+</main>
+</body>
+</html>
