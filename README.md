@@ -1,4 +1,4 @@
-# GeneExpr-AI: Sequence-based Deep Learning for Gene-Expression Prediction & Regulation
+# GeneExpr-AI: Convolutional Neural Networks Predict Cell-Type-Specific Regulatory Activity from DNA Sequence
 
 **Project 12 · Husain Naqvi · 2026** · regulatory genomics · [findings write-up](docs/FINDINGS.md) · [figure gallery](https://engr-husainnaqvi.github.io/GeneExpr-AI/) · [live app](https://geneexpr-studio.streamlit.app/)
 
